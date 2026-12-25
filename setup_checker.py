@@ -8,6 +8,10 @@ TOOLS = {
     "git": ("git", "--version"),
     "python": ("python", "--version"),
     "node": ("node", "--version"),
+    "java": ("java", "-version"),
+    "go": ("go", "version"),
+    "rust": ("rustc", "--version"),
+    "npm": ("npm", "--version"),
 }
 
 
@@ -21,7 +25,8 @@ def check_tools(which=shutil.which, run=subprocess.run):
         try:
             result = run([executable, command[1]], capture_output=True,
                          text=True, timeout=5, check=True)
-            version = (result.stdout or result.stderr).strip()
+            version = (result.stdout or result.stderr).strip().splitlines()
+            version = version[0] if version else ""
             status = "installed"
         except (OSError, subprocess.SubprocessError):
             version, status = "", "version unavailable"

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup Studio — Contributor Workspace</title>
+<style>
+:root{color-scheme:light;--ink:#292735;--muted:#696677;--line:#e1dfe8;--paper:#f7f6fa;--white:#fff;--accent:#6550a2;--tint:#ece7fa;--dark:#292638}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+button,select,input{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8b74d1;outline-offset:3px}
+.shell{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+aside{background:var(--dark);color:#f4f0ff;padding:30px 22px;display:flex;flex-direction:column;gap:34px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:-.04em}
+.mark{width:36px;height:36px;border:1px solid #77718c;border-radius:10px;display:grid;place-items:center;background:#39344d}
+.mark svg{width:22px;height:22px}.side-label,.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+.side-label{color:#a9a2bb;margin-bottom:12px}.navitem{padding:12px 14px;border-radius:9px;background:#443b60;color:#f1eaff;font-weight:600;display:flex;gap:11px;align-items:center}
+.navicon{font-size:18px}.sidefoot{margin-top:auto;border-top:1px solid #494357;padding-top:18px;color:#b6afc5;font-size:13px}
+main{min-width:0;padding:clamp(24px,4vw,64px);display:flex;flex-direction:column;gap:26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.eyebrow{color:var(--accent)}.local{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:#7864bb;display:inline-block}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,4.4vw,64px);line-height:1.08;letter-spacing:-.055em;font-weight:650;margin:8px 0 12px}
+.lead{color:var(--muted);font-size:17px;max-width:680px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,30%);gap:18px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:24px}
+label.title,h2{font-size:19px;font-weight:650;letter-spacing:-.025em}.sub{color:var(--muted);font-size:14px;margin-top:5px}
+select{width:100%;border:1px solid #d8d4e4;background:#fcfbff;border-radius:8px;padding:11px 12px;color:var(--ink);margin:15px 0 10px}
+.requirements{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}.requirements label{display:flex;align-items:center;gap:5px;font-size:14px}.requirements input{accent-color:var(--accent);width:16px;height:16px}
+.score{background:#eee9fa;border-color:#dcd2f0;display:flex;flex-direction:column;justify-content:center}
+.score-number{font-size:clamp(36px,4vw,56px);line-height:1.2;letter-spacing:-.06em;font-weight:650;color:#514185}
+.track{height:7px;background:#d9cfee;border-radius:20px;overflow:hidden;margin:12px 0 4px}.fill{height:100%;background:var(--accent);width:0;transition:width .25s}
+.sectionhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+button{border:1px solid #d8d3e3;border-radius:9px;background:white;color:var(--ink);padding:10px 15px;font-weight:600}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}
+button:hover{filter:brightness(.96)}button:disabled{opacity:.6;cursor:wait}
+.table{border:1px solid var(--line);background:white;border-radius:15px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(140px,1.2fr) minmax(95px,.8fr) minmax(100px,1fr);align-items:center;gap:12px;padding:17px 22px;border-top:1px solid var(--line)}
+.row.head{border:0;background:#f0eef6;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding-top:11px;padding-bottom:11px}
+.tool{display:flex;align-items:center;gap:12px;font-weight:650}
+.tile{width:38px;height:38px;border-radius:9px;background:#eeeaf7;color:#514478;display:grid;place-items:center;font-size:13px;font-weight:700;flex-shrink:0}
+.badge{justify-self:start;display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:650;background:#ece7fa;color:#514185}
+.badge.warn{background:#fff0d6;color:#835006}.badge.neutral{background:#efedf3;color:#625d70}
+.version{font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere;color:#514c60}
+.help{border-left:3px solid #9b86cf;padding:3px 0 3px 15px;color:var(--muted);font-size:14px}
+#notice{min-height:22px;color:var(--accent);font-size:13px}
+@media(min-width:1500px){main{padding-left:5vw;padding-right:5vw}}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{padding:15px 22px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}.side-label,.sidefoot{display:none}.navitem{font-size:13px}.workspace{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){main{padding:18px;gap:20px}.workspace{grid-template-columns:1fr}.sectionhead{align-items:flex-start;flex-direction:column}.row{padding:12px 10px;gap:6px;grid-template-columns:1.1fr .9fr 1fr}.tile{display:none}.panel{padding:17px}.local{font-size:11px}.top{gap:5px}.navitem{padding:8px}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+<div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ded3ff" stroke-width="1.8"><path d="M5 7l5 5-5 5M12 17h7"/></svg></span>Setup Studio</div>
+<div><div class="side-label">Workspace</div><div class="navitem"><span class="navicon">▦</span> Environment</div></div>
+<div class="sidefoot">Contributor workspace<br>Local development tools</div>
+</aside>
+<main>
+<div class="top"><span class="eyebrow">Workspace / Environment</span><span class="local"><i class="dot"></i> Local session</span></div>
+<div><div class="eyebrow">Developer readiness</div><h1>Environment overview</h1><p class="lead">Check your machine against a project profile before you start contributing.</p></div>
+<div class="workspace">
+<section class="panel">
+<label class="title" for="profile">Project profile</label>
+<p class="sub">Choose a starting point or customize the required tools.</p>
+<select id="profile"><option value="general">General contribution</option><option value="python">Python project</option><option value="web">JavaScript project</option><option value="java">Java project</option><option value="go">Go project</option><option value="rust">Rust project</option><option value="custom">Custom profile</option></select>
+<div class="requirements">
+<label><input type="checkbox" value="git"> Git</label>
+<label><input type="checkbox" value="python"> Python</label>
+<label><input type="checkbox" value="node"> Node.js</label>
+<label><input type="checkbox" value="npm"> npm</label>
+<label><input type="checkbox" value="java"> Java</label>
+<label><input type="checkbox" value="go"> Go</label>
+<label><input type="checkbox" value="rust"> Rust</label>
+</div>
+</section>
+<section class="panel score" aria-live="polite">
+<div class="eyebrow">Readiness</div>
+<div class="score-number" id="score">—</div>
+<p id="scoretext" class="sub">Waiting for results</p>
+<div class="track"><div class="fill" id="fill"></div></div>
+</section>
+</div>
+<section>
+<div class="sectionhead"><div><h2>Tool inventory</h2><p class="sub" id="timestamp">Checking local tools…</p></div>
+<div class="actions"><button id="copy">Copy report</button><button id="refresh" class="primary">Run check</button></div></div>
+<div class="table" role="table" aria-label="Tool inventory">
+<div class="row head" role="row"><span role="columnheader">Tool</span><span role="columnheader">Status</span><span role="columnheader">Version</span></div>
+<div id="rows"></div>
+</div>
+</section>
+<div class="help" id="help">Profile requirements are used to calculate readiness. Optional tools are still listed for reference.</div>
+<div id="notice" role="status" aria-live="polite"></div>
+</main>
+</div>
+<script>
+const profiles={general:['git'],python:['git','python'],web:['git','node','npm'],java:['git','java'],go:['git','go'],rust:['git','rust']};
+const names={git:'Git',python:'Python',node:'Node.js',npm:'npm',java:'Java',go:'Go',rust:'Rust'};
+const icons={git:'Git',python:'Py',node:'JS',npm:'npm',java:'J',go:'Go',rust:'Rs'};
+const profile=document.querySelector('#profile');
+const boxes=[...document.querySelectorAll('.requirements input')];
+let results=[];
+const el=id=>document.getElementById(id);
+function required(){return boxes.filter(b=>b.checked).map(b=>b.value)}
+function setProfile(){if(profiles[profile.value])boxes.forEach(b=>b.checked=profiles[profile.value].includes(b.value));render()}
+profile.addEventListener('change',setProfile);
+boxes.forEach(b=>b.addEventListener('change',()=>{profile.value='custom';render()}));
+function render(){
+ const req=required();
+ const ready=req.filter(n=>results.some(r=>r.tool===n&&r.status==='installed')).length;
+ el('score').textContent=results.length?ready+' / '+req.length:'—';
+ el('scoretext').textContent=req.length===0?'No tools required':ready===req.length&&results.length?'All required tools available':'Required tools available';
+ el('fill').style.width=(req.length&&results.length?ready/req.length*100:0)+'%';
+ el('rows').replaceChildren();
+ for(const r of results){
+  const row=document.createElement('div');row.className='row';row.setAttribute('role','row');
+  const tool=document.createElement('div');tool.className='tool';tool.setAttribute('role','cell');
+  const tile=document.createElement('span');tile.className='tile';tile.textContent=icons[r.tool];
+  const name=document.createElement('span');name.textContent=names[r.tool]+(req.includes(r.tool)?'':' · optional');
+  tool.append(tile,name);
+  const status=document.createElement('span');status.setAttribute('role','cell');
+  const badge=document.createElement('span');badge.className='badge '+(r.status==='installed'?'':req.includes(r.tool)?'warn':'neutral');
+  badge.textContent=r.status;status.append(badge);
+  const version=document.createElement('span');version.className='version';version.setAttribute('role','cell');version.textContent=r.version||'—';
+  row.append(tool,status,version);el('rows').append(row);
+ }
+ const missing=req.filter(n=>results.some(r=>r.tool===n&&r.status!=='installed'));
+ el('help').textContent=missing.length?'Review setup instructions for: '+missing.map(n=>names[n]).join(', ')+'.':'Profile requirements determine readiness. Optional tools remain visible for reference.';
+}
+async function check(){
+ el('refresh').disabled=true;el('notice').textContent='';el('timestamp').textContent='Checking local tools…';
+ try{
+ const response=await fetch('/api/check');if(!response.ok)throw Error();
+ results=await response.json();render();
+ el('timestamp').textContent='Last checked at '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+ }catch(e){results=[];render();el('timestamp').textContent='Check failed. Try again.'}
+ finally{el('refresh').disabled=false}
+}
+el('refresh').addEventListener('click',check);
+el('copy').addEventListener('click',async()=>{
+ if(!results.length){el('notice').textContent='Run a check first.';return}
+ const report=['Contributor setup report','Profile: '+profile.options[profile.selectedIndex].text,'Required: '+(required().join(', ')||'none'),...results.map(r=>r.tool+': '+r.status+' '+r.version)].join('\n');
+ try{await navigator.clipboard.writeText(report);el('notice').textContent='Report copied to clipboard.'}
+ catch(e){el('notice').textContent='Clipboard unavailable. Select and copy the report below.';let area=document.getElementById('fallback');if(!area){area=document.createElement('textarea');area.id='fallback';area.rows=7;area.style.width='100%';el('notice').after(area)}area.value=report;area.select()}
+});
+setProfile();check();
+</script>
+</body>
+</html>
