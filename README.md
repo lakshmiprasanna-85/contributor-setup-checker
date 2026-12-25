@@ -2,6 +2,10 @@
 
 A local browser workspace for checking common development tools before contributing to a project.
 
+## Workspace preview
+
+![Contributor Setup Checker browser workspace showing readiness and tool inventory](docs/workspace.png)
+
 ## Start
 
 You need Python 3 to run the app. Open a terminal in this folder and run
